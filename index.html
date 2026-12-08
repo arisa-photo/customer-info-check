@@ -104,6 +104,7 @@
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
   .intro-text{font-size:13.5px;margin:0;text-align:center}
+  .start-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
 
   .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .group-card{padding:22px 8px 14px;text-align:center;margin-top:20px}
@@ -123,8 +124,10 @@
   .q-card{min-height:230px;display:flex;flex-direction:column;justify-content:center;animation:fade .3s ease}
   /* 質問ごとのイラスト：黒い線＋差し色＋ドット */
   .qi{display:block;width:160px;height:160px;margin:0 auto 14px}
-  .qi .ac{fill:var(--acc)}
-  .qi .acs{stroke:var(--acc)}
+  /* 手書きっぽくやさしい線：細い黒線＋淡いクリーム色 */
+  .qi .ac{fill:#f7e3b8}
+  .qi .acs{stroke:#f7e3b8}
+  .ill-hand{max-width:260px}
   .q-text{font-size:19px;font-weight:700;line-height:1.75;margin:0}
   .answers{display:grid;gap:14px;margin-top:28px}
   .answers .btn{padding:18px}
@@ -179,8 +182,13 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
-      <rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1" fill="#6b6f76"/>
+      <rect width="5" height="5" fill="#fffaf0"/><circle cx="2.5" cy="2.5" r=".8" fill="#c9b48a"/>
     </pattern>
+    <!-- 線を少し揺らして手書き風に -->
+    <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
   </defs>
 </svg>
 <header class="topbar" id="topbar" hidden>
@@ -193,58 +201,16 @@
 <div class="wrap">
   <!-- はじめ -->
   <section class="screen is-active" id="screen-intro">
-    <h1 class="title" style="margin-top:32px">お客様情報<br>散らばっていませんか？</h1>
-
-    <div class="card no-tab">
+    <div class="card no-tab" style="margin-top:40px">
       <div class="badge"><small>全<span class="q-count">10</span>問</small><b>1分</b></div>
-      <svg class="ill" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <ellipse cx="160" cy="190" rx="122" ry="7" fill="#eef1f7"/>
-        <!-- いす -->
-        <rect x="94" y="70" width="48" height="58" rx="10" fill="#3c4a6b"/>
-        <rect x="114" y="150" width="6" height="26" fill="#8b95a3"/>
-        <path d="M98 180 H136" stroke="#8b95a3" stroke-width="5" stroke-linecap="round"/>
-        <!-- 人 -->
-        <rect x="104" y="128" width="11" height="50" rx="5" fill="#2d3a5a"/>
-        <rect x="122" y="128" width="11" height="50" rx="5" fill="#2d3a5a"/>
-        <path d="M100 178 h17 v6 h-17 z M119 178 h17 v6 h-17 z" fill="#2b2f36"/>
-        <rect x="100" y="78" width="38" height="52" rx="14" fill="#f6c02e"/>
-        <circle cx="119" cy="62" r="13" fill="#f3c9a8"/>
-        <path d="M106 60 a13 13 0 0 1 26 -2 c-6 -6 -16 -6 -26 2 z" fill="#2d3a5a"/>
-        <path d="M132 94 L158 106" stroke="#f3c9a8" stroke-width="8" stroke-linecap="round"/>
-        <!-- 机とPC -->
-        <rect x="150" y="80" width="64" height="40" rx="4" fill="#dfe4ee"/>
-        <circle cx="182" cy="100" r="5" fill="#fff"/>
-        <path d="M144 120 H222" stroke="#c9d1de" stroke-width="4" stroke-linecap="round"/>
-        <rect x="66" y="122" width="186" height="8" rx="3" fill="#c9d1de"/>
-        <path d="M82 130 L72 186 M236 130 L246 186" stroke="#8b95a3" stroke-width="4" stroke-linecap="round"/>
-        <!-- 散らばった情報 -->
-        <g class="float"><g transform="translate(22 30)">
-          <rect width="44" height="44" rx="10" fill="#fff" stroke="#e3e7ef"/>
-          <rect x="9" y="12" width="26" height="17" rx="7" fill="#43c77a"/><path d="M15 27 l-3 7 l9 -6 z" fill="#43c77a"/>
-          <circle cx="16" cy="20.5" r="1.8" fill="#fff"/><circle cx="22" cy="20.5" r="1.8" fill="#fff"/><circle cx="28" cy="20.5" r="1.8" fill="#fff"/>
-        </g></g>
-        <g class="float float-2"><g transform="translate(246 18)">
-          <rect width="44" height="44" rx="10" fill="#fff" stroke="#e3e7ef"/>
-          <rect x="10" y="12" width="24" height="22" rx="3" fill="#f6c02e"/><rect x="10" y="12" width="24" height="6" rx="3" fill="#e0a800"/>
-          <g fill="#fff"><circle cx="16" cy="24" r="1.8"/><circle cx="22" cy="24" r="1.8"/><circle cx="28" cy="24" r="1.8"/><circle cx="16" cy="29.5" r="1.8"/></g>
-        </g></g>
-        <g class="float float-3"><g transform="translate(262 84)">
-          <rect width="44" height="44" rx="10" fill="#fff" stroke="#e3e7ef"/>
-          <path d="M22 35 C15 27 12 22 12 18 a10 10 0 0 1 20 0 c0 4 -3 9 -10 17 z" fill="#e2445c"/><circle cx="22" cy="18" r="4" fill="#fff"/>
-        </g></g>
-        <g class="float float-4"><g transform="translate(14 96)">
-          <rect width="44" height="44" rx="10" fill="#fff" stroke="#e3e7ef"/>
-          <rect x="17" y="12" width="10" height="5" rx="1.5" fill="#2b8fe0"/><rect x="9" y="15" width="26" height="18" rx="4" fill="#2b8fe0"/>
-          <circle cx="22" cy="24" r="6" fill="#fff"/><circle cx="22" cy="24" r="3" fill="#2b8fe0"/>
-        </g></g>
-        <path d="M200 40 v8 M196 44 h8" stroke="#2b8fe0" stroke-width="2" stroke-linecap="round"/>
-        <path d="M78 22 v6 M75 25 h6" stroke="#f6c02e" stroke-width="2" stroke-linecap="round"/>
-      </svg>
+      <h1 class="title" style="margin:8px 0 18px">お客様情報<br>散らばっていませんか？</h1>
+      <img class="ill ill-hand" src="intro_illust.webp?v=2" width="720" height="720" alt="" decoding="async">
       <div class="divider"></div>
       <p class="intro-text">今の状態を、一緒に確認してみましょう。</p>
     </div>
 
     <button class="btn mt" id="start">チェックをはじめる</button>
+    <p class="start-note">答えと結果は名前なしで記録し、講座づくりの参考にします</p>
   </section>
 
   <!-- チェック -->
@@ -278,6 +244,8 @@
     </div>
 
 
+    <!-- 一旦非表示（講座の案内・代行の案内）。戻すときは下の div の hidden を消す -->
+    <div id="next-block" hidden>
     <p class="lead-1day" id="lead-1day">1つでもチェックがついたあなたに</p>
     <div class="scroll-down" id="scroll-down" aria-hidden="true"><span>SCROLL</span><i></i></div>
     <div class="card info-card" id="next-self" style="--tab:var(--red)">
@@ -294,6 +262,7 @@
       <span class="daiko-link">今すぐ整えて管理したい方はこちら<span class="daiko-arrow" aria-hidden="true">＞</span></span>
       <span class="daiko-desc">お客様情報をまとめて管理するしくみを、arisaが代わりにお作りします。</span>
     </a>
+    </div>
 
     <button class="btn mt" id="retry">もう一度チェックする</button>
     <p class="note">※このチェックは、管理のしかたを見直すきっかけにするためのものです。法律上の判断をするものではありません。<br>※回答内容（はい／いいえと結果）は、お名前などを含まない匿名のデータとして集計し、内容の改善に使わせていただきます。</p>
@@ -316,7 +285,7 @@ const GROUPS = [
   {
     id: 'spread', name: 'まとまり', color: 'var(--blue)', text: 'var(--blue)',
     items: [
-      '予約やお問い合わせが、LINE・インスタ・Threadsなど、2か所以上から来ている',
+      '予約はLINE・インスタ・Threadsなど、2か所以上から受けている',
       '届いた予約を、LINEやDMから手帳やメモに書き写している',
       '「このお客様、前回いつ撮影したっけ？」を探すのに時間がかかる',
     ]
@@ -333,7 +302,7 @@ const GROUPS = [
   {
     id: 'keep', name: '続け方', color: 'var(--yellow)', text: 'var(--yellow-text)',
     items: [
-      '撮影したお客様に、次の記念撮影のご案内を送るしくみがない',
+      '過去に撮影したお客様に、次の撮影のご案内を送る仕組みがない',
       '顧客管理を始めてみたけど、続かなかったことがある',
       'お客様情報を見直す時間が、月に1回もとれていない',
     ]
@@ -418,7 +387,7 @@ const ILLUS = {
     <path d="M134 132 q6 5 12 0" fill="none"/>
     <circle class="ac" cx="150" cy="52" r="17"/>
     <path d="M150 43 v10" fill="none" stroke-width="4"/><circle cx="150" cy="61" r="2.4" fill="#2b2f36" stroke="none"/>`,
-  // 次の記念撮影のご案内を送るしくみがない
+  // 過去に撮影したお客様に、次の撮影のご案内を送る仕組みがない
   'keep-0': `
     <path d="M38 176 c4 -22 18 -34 38 -34 s34 12 38 34" fill="#fff"/>
     <circle cx="76" cy="112" r="25" fill="#fff"/>
@@ -469,8 +438,8 @@ const ILLUS = {
 
 function illSvg(key) {
   return `<svg class="qi" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="100" cy="102" r="82" fill="#efefef"/>
-    <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ILLUS[key] || ''}</g>
+    <path d="M100 22 C150 18 184 54 182 104 C180 152 146 184 98 182 C50 180 18 150 20 100 C22 54 54 26 100 22 Z" fill="#fbf5ea"/>
+    <g filter="url(#hand)" stroke="#2b2f36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ILLUS[key] || ''}</g>
   </svg>`;
 }
 
